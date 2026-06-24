@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turbidity Monitor</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <div class="appname">Turbidity Monitor</div>
+        </div>
+        <div class="titlebar-right">
+          <div class="conn" id="conn">
+            <span class="dot" id="conn-dot"></span>
+            <span class="label" id="conn-label">connecting</span>
+          </div>
+          <div class="quality-pill" id="quality-pill">—</div>
+        </div>
+      </header>
+
+      <div class="workbench">
+        <aside class="sidebar">
+
+          <section class="pane">
+            <div class="pane-h">Controls</div>
+            <div class="btnrow">
+              <button class="btn" id="btn-pause" type="button">Pause</button>
+              <button class="btn" id="btn-clear" type="button">Clear</button>
+              <button class="btn primary" id="btn-export" type="button">Export CSV</button>
+            </div>
+          </section>
+
+          <section class="pane">
+            <div class="pane-h">Latest</div>
+            <div class="kv">
+              <div class="k">Rate</div>
+              <div class="v"><span id="rate">—</span> <span class="u">Hz</span></div>
+              <div class="k">Count</div>
+              <div class="v"><span id="count">—</span></div>
+              <div class="k">Window</div>
+              <div class="v"><span id="window">—</span> <span class="u">ms</span></div>
+              <div class="k">Updated</div>
+              <div class="v"><span id="updated">—</span></div>
+            </div>
+          </section>
+
+          <section class="pane">
+            <div class="pane-h">Stats (last 60)</div>
+            <div class="kv">
+              <div class="k">Min</div>
+              <div class="v"><span id="stat-min">—</span> <span class="u">Hz</span></div>
+              <div class="k">Avg</div>
+              <div class="v"><span id="stat-avg">—</span> <span class="u">Hz</span></div>
+              <div class="k">Max</div>
+              <div class="v"><span id="stat-max">—</span> <span class="u">Hz</span></div>
+            </div>
+          </section>
+
+          <section class="pane">
+            <div class="pane-h">Thresholds</div>
+            <div class="kv">
+              <div class="k">clear ≤</div>
+              <div class="v"><span id="th-clear">—</span> <span class="u">Hz</span></div>
+              <div class="k">moderate ≤</div>
+              <div class="v"><span id="th-mod">—</span> <span class="u">Hz</span></div>
+            </div>
+          </section>
+        </aside>
+
+        <main class="editor">
+          <div class="editor-h">
+            <div class="tab active">Live Graph</div>
+            <div class="tab">Recent Samples</div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-h">
+              <div class="panel-t">Turbidity score (edge rate)</div>
+              <div class="panel-s">One point per Arduino window</div>
+            </div>
+            <div class="chartwrap">
+              <canvas id="chart" height="120"></canvas>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-h">
+              <div class="panel-t">Recent samples</div>
+              <div class="panel-s">Newest first</div>
+            </div>
+            <div class="tablewrap">
+              <table class="table" aria-label="Recent samples">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Rate (Hz)</th>
+                    <th>Count</th>
+                    <th>Window (ms)</th>
+                    <th>Quality</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="statusbar">
+        <div class="sb-left">
+          <span class="sb-item">Endpoint: <code>/events</code></span>
+          <span class="sb-item">Mode: <span id="mode">live</span></span>
+        </div>
+        <div class="sb-right">
+          <span class="sb-item">Samples: <span id="samples">0</span></span>
+          <span class="sb-item">Last rate: <span id="last-rate">—</span> Hz</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
